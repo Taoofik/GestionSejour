@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil — Gestion des Séjours{% endblock %}
+
+{% block body %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h4 mb-3">Bienvenue, {{ app.user.prenom }} {{ app.user.nom }}</h1>
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <p class="mb-0">Vous êtes connecté en tant que <strong>Personnel administratif</strong>.</p>
+        {% elseif is_granted('ROLE_INFIRMIER') %}
+            <p class="mb-0">
+                Vous êtes connecté en tant que <strong>Personnel infirmier</strong>
+                {% if app.user.service %}
+                    du service <strong>{{ app.user.service.nom }}</strong>.
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
