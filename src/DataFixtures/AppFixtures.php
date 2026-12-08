@@ -24,8 +24,10 @@ class AppFixtures extends Fixture
         // 1. Services
         $cardio = (new Service())->setNom('Cardiologie');
         $chirurgie = (new Service())->setNom('Chirurgie');
+        $pediatrie = (new Service())->setNom('Pédiatrie');
         $manager->persist($cardio);
         $manager->persist($chirurgie);
+        $manager->persist($pediatrie);
 
         // 2. Chambres et Lits
         $chambre101 = (new Chambre())->setNumero('101')->setService($cardio);
@@ -80,6 +82,7 @@ class AppFixtures extends Fixture
             ['admin2@hopital.fr', 'Leroy', 'Thomas', ['ROLE_ADMIN'], null, 'admin123'],
             ['infirmier.cardio2@hopital.fr', 'Roux', 'Emma', ['ROLE_INFIRMIER'], $cardio, 'infirmier123'],
             ['infirmier.chirurgie2@hopital.fr', 'Garnier', 'Hugo', ['ROLE_INFIRMIER'], $chirurgie, 'infirmier123'],
+            ['infirmier.pediatre@hopital.com', 'Mercier', 'Julie', ['ROLE_INFIRMIER'], $pediatrie, 'infirmier123'],
         ];
 
         foreach ($extraUsers as [$email, $nom, $prenom, $roles, $service, $plainPassword]) {
