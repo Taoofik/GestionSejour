@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs — Gestion des Séjours{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Utilisateurs</h1>
+    <a href="{{ path('admin_utilisateur_new') }}" class="btn btn-primary">+ Créer un utilisateur</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Service</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for utilisateur in utilisateurs %}
+                <tr>
+                    <td>{{ utilisateur.nom }}</td>
+                    <td>{{ utilisateur.prenom }}</td>
+                    <td>{{ utilisateur.email }}</td>
+                    <td>
+                        {% if 'ROLE_ADMIN' in utilisateur.roles %}
+                            <span class="badge bg-primary">Administratif</span>
+                        {% elseif 'ROLE_INFIRMIER' in utilisateur.roles %}
+                            <span class="badge bg-info text-dark">Infirmier</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Utilisateur</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ utilisateur.service ? utilisateur.service.nom : '—' }}</td>
+                    <td class="text-end">
+                        {% if utilisateur.email != app.user.userIdentifier %}
+                            <form method="post" action="{{ path('admin_utilisateur_delete', {id: utilisateur.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cet utilisateur ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
+                                <button class="btn btn-outline-danger btn-sm">Supprimer</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted">Aucun utilisateur.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon service — Gestion des Séjours{% endblock %}
+
+{% block body %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h4 mb-3">
+            Mon service{% if app.user.service %} : {{ app.user.service.nom }}{% endif %}
+        </h1>
+
+        {% if app.user.service %}
+            <h2 class="h6">Chambres du service</h2>
+            <ul class="mb-0">
+                {% for chambre in app.user.service.chambres %}
+                    <li>Chambre {{ chambre.numero }}</li>
+                {% else %}
+                    <li class="text-muted">Aucune chambre.</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted mb-0">Vous n'êtes rattaché à aucun service.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

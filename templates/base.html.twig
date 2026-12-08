@@ -21,7 +21,17 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarMain">
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            {% block navbar_links %}{% endblock %}
+                            {% block navbar_links %}
+                                {# Menu selon le rôle #}
+                                <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <li class="nav-item"><a class="nav-link" href="{{ path('admin_utilisateur_index') }}">Utilisateurs</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="{{ path('admin_utilisateur_new') }}">Créer un utilisateur</a></li>
+                                {% endif %}
+                                {% if is_granted('ROLE_INFIRMIER') %}
+                                    <li class="nav-item"><a class="nav-link" href="{{ path('infirmier_index') }}">Mon service</a></li>
+                                {% endif %}
+                            {% endblock %}
                         </ul>
                         <div class="d-flex align-items-center text-white gap-3">
                             <span class="small">
